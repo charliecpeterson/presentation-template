@@ -5,6 +5,7 @@ project:
 format:
   revealjs:
     theme: [default, custom.scss]
+    css: assets/fonts/fonts.css
     filters:
       - roughnotation
     revealjs-plugins:
@@ -22,7 +23,7 @@ format:
     footer: "Charles Peterson"
     width: 1280
     height: 720
-    center: true
+    center: false
 
 execute:
   echo: true
