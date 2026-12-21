@@ -14,7 +14,6 @@ date: today
 
 ## Overview
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -35,11 +34,9 @@ An optional note, tip, or heads-up for your audience.
 :::
 :::
 ::::
-:::
 
 ## Resources & Materials
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -66,11 +63,9 @@ Point your phone here
 :::
 :::
 ::::
-:::
 
 ## Follow Along {.slide-flow}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="62%"}
 
@@ -99,7 +94,6 @@ Regenerate the QR for your repo:
 
 :::
 ::::
-:::
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
      CONTENT PATTERNS
@@ -110,7 +104,6 @@ Regenerate the QR for your repo:
 
 ## Two-Column 60/40 (default)
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -128,11 +121,9 @@ Use the narrower column for a callout, image, or summary box — avoid full-widt
 :::
 :::
 ::::
-:::
 
 ## Two-Column 50/50
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="50%"}
 
@@ -153,14 +144,13 @@ Use the narrower column for a callout, image, or summary box — avoid full-widt
 
 :::
 ::::
-:::
 
 ## Three-Column 33/33/33
 
 ::: {.text-sm}
 
 A spectrum or three-way comparison. Use `.text-sm` by default — three columns
-get cramped at `.text-md`. Highlight-boxes label each column.
+get cramped at the base size. Highlight-boxes label each column.
 
 :::: {.columns}
 ::: {.column width="33%"}
@@ -214,7 +204,6 @@ get cramped at `.text-md`. Highlight-boxes label each column.
 
 ## Comparison (A vs B)
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="50%"}
 
@@ -239,7 +228,6 @@ get cramped at `.text-md`. Highlight-boxes label each column.
 
 :::
 ::::
-:::
 
 ## Stacked Comparisons (multiple A-vs-B examples)
 
@@ -300,7 +288,6 @@ A closing line that names the pattern across both examples.
 
 ## Numbered Steps {.slide-flow}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -319,11 +306,9 @@ Any prerequisites or gotchas the audience should know.
 :::
 :::
 ::::
-:::
 
 ## Step-by-Step Process {.slide-flow}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -347,14 +332,11 @@ List any prerequisites or gotchas the audience should know.
 :::
 :::
 ::::
-:::
 
 ## Hands-On: Submit a Job {.slide-code}
 
-::: {.text-md}
 `.exercise` marks the do-it-now block; the `{{{< countdown >}}}` timer starts
 on click and shifts amber, then red, as time runs out:
-:::
 
 ::: {.exercise}
 **Submit your first array job** (~5 min)
@@ -368,9 +350,14 @@ Goal: ten tasks visible in the queue.
 {{< countdown "5:00" bottom="0" right="0" >}}
 :::
 
+## ML jobs fill almost 90% of the GPU partition {.figure-first}
+
+<img src="assets/charts/sankey.svg" alt="Sankey diagram of jobs flowing from research domain to partition to outcome">
+
+Figure-first: add `{.figure-first}`, write the finding as the title, and the figure takes the rest of the slide. This line is the caption or source.
+
 ## Image + Caption
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -399,11 +386,9 @@ Attribution if needed.
 
 :::
 ::::
-:::
 
 ## Image — constrained for screenshots
 
-::: {.text-md}
 
 `width="90%"` only constrains width. Tall portrait screenshots (terminals,
 chat UIs, anything mobile-shaped) blow past the slide bottom and overlap
@@ -425,7 +410,6 @@ drop it for logos or diagrams where square corners read cleaner.
 The "no inline `style`" rule applies to font-size (which compounds across
 nested wrappers). Image dimensions don't compound, so inline `style` for
 `max-height` is fine — and avoids adding a single-purpose CSS class.
-:::
 :::
 
 ## Big Screenshot + Bullets (demo slide)
@@ -461,7 +445,6 @@ the screenshot verbally; let the bullets carry the framing.
 
 ## Slide with Paper / URL Footer
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -490,7 +473,6 @@ Any slide that adapts or reproduces a figure, table, or result from a published 
 :::
 :::
 ::::
-:::
 
 ::: footer
 Smith et al. (2024). *A Great Paper*. Nature. [doi:10.1234/example](https://doi.org/10.1234/example)
@@ -498,7 +480,6 @@ Smith et al. (2024). *A Great Paper*. Nature. [doi:10.1234/example](https://doi.
 
 ## Pull Quote
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="65%"}
 
@@ -518,7 +499,6 @@ Citing a key paper, framing the problem with someone else's words, or landing a 
 :::
 :::
 ::::
-:::
 
 ## Incremental Reveal
 
@@ -541,10 +521,8 @@ Good for demos or walk-throughs where revealing all bullets at once would give a
 
 ## Animated Emphasis (rough notation)
 
-::: {.text-md}
 Wrap a phrase in `[...]{.rn-fragment}` and a hand-drawn annotation sweeps over
 it on click — each one is a normal fragment step. Advance to draw these:
-:::
 
 - The default is a [highlighter sweep]{.rn-fragment} — no options needed
 - Circle the [one number that matters]{.rn-fragment rn-type=circle rn-color="#E35B6A"}
@@ -560,11 +538,9 @@ Stick to brand colors: teal `#1C6D72`, accent `#E35B6A`, default yellow.
 
 ## Swap in Place (r-stack)
 
-::: {.text-md}
 Toggle two (or more) things in the *same spot* on click — A fades out as B
 fades in. Good for before/after, vendor-A-vs-vendor-B, or layering a diagram.
 Works with images, cards, or code blocks (here, two cards):
-:::
 
 ::: {.r-stack}
 ::: {.fragment .fade-out fragment-index=0}
@@ -586,12 +562,10 @@ hidden on the slide and in PDF. Use them for what to *say*, not what to show.
 
 ## Screenshot Carousel (r-stack)
 
-::: {.text-md}
 Page through N screenshots in one frame: `.fade-in-then-out` fragments with
 successive `fragment-index`, last one plain `.fade-in` so it stays.
 `.img-frame` replaces the per-image inline styling (variants: `.short`,
 default, `.tall`):
-:::
 
 ::: {.r-stack}
 ::: {.fragment .fade-out fragment-index=0}
@@ -614,7 +588,6 @@ keep carousels optional to the point.
 
 <img src="assets/personal/hedgehog-quill.jpg" class="context-pin" alt="System under discussion (stand-in)">
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="76%"}
 `.context-pin` keeps the system under discussion pinned top-right at fixed
@@ -626,13 +599,11 @@ changes. Keep pin-slide content in a ~75% column so it clears the pin.
 - Angle O1–An–O2 stays linear within 2°
 :::
 ::::
-:::
 
 ## Walkthrough: Charges {auto-animate=true .slide-chem}
 
 <img src="assets/personal/hedgehog-quill.jpg" class="context-pin" alt="System under discussion (stand-in)">
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="76%"}
 Second slide of the pair — same pin, new content, `{auto-animate=true}` on
@@ -643,7 +614,6 @@ the numbers belong to.
 - Ligand donation tracks the bond-length trend
 :::
 ::::
-:::
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
      CODE PATTERNS
@@ -653,7 +623,6 @@ the numbers belong to.
 
 ## Code — Bash {.slide-code}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -676,11 +645,9 @@ Any environment-specific note — e.g. required modules or prerequisites.
 :::
 :::
 ::::
-:::
 
 ## Code — Python {.slide-code}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -706,11 +673,9 @@ A helpful note about the code — e.g. library version, common pitfall.
 :::
 :::
 ::::
-:::
 
 ## Code — R {.slide-code}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -736,7 +701,6 @@ A helpful note about the R code above.
 :::
 :::
 ::::
-:::
 
 ## Code + Output {.slide-code}
 
@@ -796,10 +760,8 @@ Use Python when you need to parse or process output; use Bash for quick one-line
 
 ## Progressive Code Highlight {.slide-code}
 
-::: {.text-md}
 Add `code-line-numbers` to walk a block one region per click instead of splitting
 it across slides. `|` separates steps; `1-2` is a range, `5` one line, `8,10` a list.
-:::
 
 ```{.bash code-line-numbers="1-2|4|6-8"}
 module load gcc/12
@@ -816,11 +778,9 @@ The whole block stays in view while you spotlight one part at a time.
 
 ## Highlight a Word in Code {.slide-code}
 
-::: {.text-md}
 `code-line-numbers` spotlights whole lines; the `highlightword` plugin marks a
 single token on click. Add an empty div naming the `word` (plus optional match
 `number`, `chunk`, and CSS `style`) — advance the slide to see both fire:
-:::
 
 ```bash
 sbatch --nodes=4 --ntasks-per-node=8 \
@@ -874,9 +834,24 @@ both slides render as separate frames (start and end state), which is fine.
 
 # Section Three {background-color="#1C6D72"}
 
+## A job that asks for less *starts sooner* {.statement}
+
+Statement slide: add `{.statement}` and the heading becomes the one sentence people should repeat afterwards. `*Emphasis*` turns teal. One per section at most.
+
+## One GPU node replaces a 64-core CPU run
+
+::: {.big-number}
+**30×**
+
+faster on one A100 than on 64 CPU cores, at the same accuracy
+:::
+
+::: {.text-sm}
+`.big-number` carries a single headline result. For two to four figures side by side, use `.stat-row` (next slide).
+:::
+
 ## Key Metrics {.slide-data}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -911,14 +886,11 @@ Tool A achieves **~10x** speedup at comparable accuracy on this benchmark.
 :::
 :::
 ::::
-:::
 
 ## Timeline {.slide-flow}
 
-::: {.text-md}
 Wrap a bullet list in `::: {.timeline}` — each bullet becomes a milestone on
 the line, evenly spaced. Bold lead = the label; 4–6 milestones fit well:
-:::
 
 ::: {.timeline}
 - **2019** Cluster commissioned, 200 nodes
@@ -974,10 +946,8 @@ Reserve `.accent-box` for genuine risks or gotchas — it draws the eye.
 
 ## Scroll Box (long artifacts) {.slide-code}
 
-::: {.text-md}
 For a full file, transcript, or long output the audience can scroll and copy.
 The block scrolls inside a fixed height instead of overflowing the slide.
-:::
 
 ::: {.scroll-box .short}
 ```bash
@@ -1007,11 +977,9 @@ echo "done — the copy button stays pinned in the header while this scrolls"
 
 ## Chat Conversation {.slide-ai}
 
-::: {.text-md}
 For AI-assistant transcripts, wrap messages in `.chat`. Bubbles reveal per
 click and the conversation auto-scrolls once it outgrows the slide.
 `.bubble-right` is you; `.bubble-left` the other party (brand colors):
-:::
 
 ::: {.chat}
 ::: {.bubble-right}
@@ -1050,11 +1018,9 @@ Wrap a ~20+ row table in `.text-xs` then `.table-compact` to fit it on one slide
 
 ## Mermaid Diagram {.slide-flow}
 
-::: {.text-md}
 Architecture and pipeline diagrams go in a ```` ```{mermaid} ```` block — no
 hand-drawn SVG needed. They're themed to the brand automatically via
 `custom.scss`:
-:::
 
 ```{mermaid}
 %%| echo: false
@@ -1082,7 +1048,6 @@ part-to-whole or flow figure use the chart patterns on the next slides.
 
 ## Part-to-Whole: Treemap {.slide-data}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="63%"}
 <img src="assets/charts/treemap.svg" style="max-width: 100%; max-height: 480px;">
@@ -1099,7 +1064,6 @@ Example figures live in `assets/charts/`; regenerate or adapt them with
 :::
 :::
 ::::
-:::
 
 ## Composition: Sunburst vs Packed Bubbles {.slide-data}
 
@@ -1131,7 +1095,6 @@ the rest recessive gray. That emphasis *is* the slide's point.
 
 ## Field Coverage: Voronoi {.slide-data}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="63%"}
 <img src="assets/charts/voronoi.svg" style="max-width: 100%; max-height: 470px;">
@@ -1145,14 +1108,11 @@ ramp. Dots mark the actual samples.
 :::
 :::
 ::::
-:::
 
 ## Annotated Screenshot
 
-::: {.text-md}
 Position teal label chips in percent coordinates over an image so they track it
 as it scales. Use `**bold**` inside a label for a cyan-highlighted term.
-:::
 
 ```
 ::: {.annotated-shot}
@@ -1165,12 +1125,10 @@ as it scales. Use `**bold**` inside a label for a cyan-highlighted term.
 
 ## Figure + Citation (research) {.slide-data}
 
-::: {.text-md}
 Cite the paper a figure or result came from with a per-slide `::: footer`. It
 renders below the brand rule and overrides the default footer for that slide.
 Repeat the same citation across every slide of a section so the source is always
 visible where the figure is.
-:::
 
 *Placeholder: a figure or result from the cited paper.*
 
@@ -1180,7 +1138,6 @@ Penchoff, Peterson, et al. *ACS Omega* **3**, 13984 (2018) · [doi:10.1021/acsom
 
 ## Math & Scientific Notation {.slide-data}
 
-::: {.text-md}
 
 Subscripts and superscripts use `~x~` and `^x^` — water is H~2~O, the actinyl
 ion is AnO~2~^2+^.
@@ -1192,12 +1149,11 @@ Display math with `$$…$$`:
 
 $$ M_{ij} = \frac{Z_i Z_j}{R_{ij}} \quad (i \neq j) $$
 
-:::
 
 ::: {.callout-tip appearance="simple"}
 ### No setup needed
-MathJax ships with revealjs; sub/superscript are on by default. With
-`self-contained: true` the math renders offline.
+Math is converted to MathML at render time (`html-math-method: mathml`), so it
+needs no network in the room. Sub/superscript are on by default.
 :::
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
@@ -1217,9 +1173,7 @@ Use CSS classes — **never** write `style="font-size:..."`.
 `.text-sm` — 0.85em — supporting detail on busy slides
 :::
 
-::: {.text-md}
 `.text-md` — 1em — the **base size**; slides need no wrapper to get it
-:::
 
 ::: {.text-lg}
 `.text-lg` — 1.15em — slides with less content
@@ -1233,7 +1187,6 @@ Use CSS classes — **never** write `style="font-size:..."`.
 
 Brand colors — **never change these**:
 
-::: {.text-md}
 | Variable       | Hex       | Use                             |
 |----------------|-----------|---------------------------------|
 | `$brand-cyan`  | `#6AD1E3` | Sidebar gradient                |
@@ -1242,7 +1195,6 @@ Brand colors — **never change these**:
 | `$brand-dark`  | `#2a2a2a` | Body text                       |
 | `$brand-accent`| `#E35B6A` | Warnings only (accent-box)      |
 | `$brand-link`  | `#0066cc` | Hyperlinks                      |
-:::
 
 ## Heading Icon Classes {.slide-code}
 
@@ -1284,7 +1236,6 @@ adding one is a single map entry.
 
 ## Icon Demo — Data {.slide-data}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -1304,11 +1255,9 @@ Each row is an independent run. GPU speedup measured on A100 with batch size 64.
 :::
 :::
 ::::
-:::
 
 ## Icon Demo — Compute {.slide-compute}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -1330,11 +1279,9 @@ Check available resources first to avoid long queue waits.
 :::
 :::
 ::::
-:::
 
 ## Icon Demo — Cluster {.slide-cluster}
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="50%"}
 
@@ -1359,7 +1306,6 @@ Check available resources first to avoid long queue waits.
 ::: {.accent-box}
 Use `{.slide-cluster}` for distributed computing, parallel jobs, and multi-node architecture slides.
 :::
-:::
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
      CLOSING — keep for every talk
@@ -1370,7 +1316,6 @@ Use `{.slide-cluster}` for distributed computing, parallel jobs, and multi-node 
 
 ## Summary
 
-::: {.text-md}
 :::: {.columns}
 ::: {.column width="60%"}
 
@@ -1400,7 +1345,6 @@ Use `{.slide-cluster}` for distributed computing, parallel jobs, and multi-node 
      style="max-width: 100%; max-height: 230px; width: auto; height: auto; border-radius: 6px;">
 :::
 ::::
-:::
 
 ## Acknowledgments
 
@@ -1443,11 +1387,9 @@ Use `{.slide-cluster}` for distributed computing, parallel jobs, and multi-node 
 
 ## Parked Example {visibility="uncounted"}
 
-::: {.text-md}
 A slide you cut from the main flow but want to keep — for backup, for a likely
 question, or for the audience to read afterward. It renders and is downloadable;
 it just doesn't show up in the slide count.
-:::
 
 ::: {.callout-note appearance="simple"}
 ### How to use this section

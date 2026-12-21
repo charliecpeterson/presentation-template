@@ -220,7 +220,7 @@ contract in `slide-patterns.md`).
 
 | The audience must… | Use | Not |
 |---|---|---|
-| Read one headline number | `.stat-card` / big text | a chart at all |
+| Read one headline number | `.big-number` (2–4: `.stat-card`) | a chart at all |
 | Compare a few magnitudes | horizontal bar | pie, donut |
 | See a share of a whole, flat | stacked bar (≤ 6 segments) | pie with 10 slices |
 | See share *and* hierarchy | treemap, sunburst | nested pies |

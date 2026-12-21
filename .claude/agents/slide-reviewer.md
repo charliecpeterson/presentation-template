@@ -69,8 +69,8 @@ code-block behaviour.
 
 4. **Read each PNG and judge:** content within the 720px frame (above the brand
    rule, nothing clipped at the bottom)? Intended layout/component rendered? Code
-   legible, wrapping cleanly (no mid-token breaks), copy button visible and
-   placed below the header bar? Any broken image, footer collision, or unreadable
+   legible, wrapping cleanly (no mid-token breaks), copy button visible in
+   the label strip at the block's top right? Any broken image, footer collision, or unreadable
    density?
 
 For a quick whole-deck layout sweep (clipping/overflow only), decktape is fine:

@@ -134,6 +134,7 @@ no asset wrangling needed.
 | `new-presentation.sh` | Scaffold a new talk (`./new-presentation.sh <dir> "Title"`)     |
 | `_extensions/`        | Vendored Quarto extensions (roughnotation, highlightword, chat-bubbles, countdown) — snapshot copies, committed |
 | `assets/charts/`      | Brand-styled example chart SVGs + `make-examples.mjs` generator |
+| `assets/fonts/`       | Vendored IBM Plex Sans/Mono + `fonts.css` (loaded via `css:` in `_quarto.yml`) |
 
 `template.qmd` includes one example of every key slide pattern. Keep the slides
 you need, replace placeholder content.
@@ -174,8 +175,8 @@ Uncounted slides fully render and ship in the HTML/PDF and stay navigable, but
 they don't count toward the main talk's `c/t` slide number. To promote one back
 into the talk, move it up into the right section and drop the attribute.
 
-Do NOT use `{visibility="hidden"}` for this — hidden slides render blank in the
-PDF (see gotchas). `uncounted` is the one to use.
+Do NOT use `{visibility="hidden"}` for this — hidden slides are dropped from the
+HTML and the PDF entirely, so they don't ship. `uncounted` is the one to use.
 
 ---
 
@@ -201,12 +202,15 @@ for the markup detail.
 | "Tall portrait screenshot (terminal, chat, mobile)"| Image — constrained for screenshots         |
 | "Quote a finding / cite a paper"                   | `.pull-quote` block (65/35)                 |
 | "Show Python / R / code example"                   | Code block — language auto-labeled          |
-| "Show a shell command"                             | Code block `.bash` — teal header            |
+| "Show a shell command"                             | Code block `.bash` — labeled `bash`         |
 | "Show a command AND its output"                    | Code block + ` ```{.output} ` block         |
 | "Walk through code line-by-line on click"          | Code block + `code-line-numbers="1\|3-5\|8"` |
 | "Morph code/box/diagram between two slides"        | Two `##` slides, both `{auto-animate=true}`  |
 | "Compare code in two languages"                    | Two-column 50/50 with code blocks           |
-| "Display key numbers / metrics"                    | `.stat-row` + `.stat-card`                  |
+| "One sentence the audience must remember"          | Statement slide, `## Sentence {.statement}` |
+| "The figure / plot is the slide"                   | Figure-first, `## Finding {.figure-first}`  |
+| "One headline number"                              | `.big-number`                               |
+| "Display 2–4 key numbers / metrics"                | `.stat-row` + `.stat-card`                  |
 | "Feature comparison table"                         | Table + `.pill-yes/partial/no`              |
 | "Dense matrix / 20+ row table"                     | `.table-compact` wrapper (inside `.text-xs`)|
 | "Long code / transcript / SKILL.md to scroll"      | `.scroll-box` (or `.scroll-box.prose`)      |
@@ -247,13 +251,20 @@ If the user is asking what to *say* (not how to render), load
 ## What NOT to change
 
 - `.reveal::before` (left sidebar stripe) — core brand element
-- `.reveal::after` (bottom rule) — styling is a core brand element. Position
+- `.reveal::after` (bottom rule) — a neutral hairline. Position
   (`bottom: 52px`) is intentional: the rule sits *above* the footer metadata
   row (Quarto's footer text, per-slide `::: footer` citations, slide number —
   all at ~10–18px from bottom) and acts as the visual divider between them.
   Per-slide `::: footer` citations render below the rule, overriding the
-  default footer for that slide. Keep the styling; do not move the rule
-  back over the footer text.
+  default footer for that slide. Do not move the rule back over the footer text.
+- The flat, rule-based look: no gradients other than the sidebar stripe, no
+  tinted boxes with a coloured left border, no drop shadows, no decoration on
+  slide titles. New components draw structure with `$rule` / `$rule-soft`
+  hairlines and type, and keep brand colour for emphasis.
+- `center: false` in `_quarto.yml` — every slide title sits at the same height.
+  Don't switch global centering back on; the title slide and section dividers
+  are centered by Quarto's `center-title-slide` default, and a single slide can
+  opt in with `{.center}`.
 - The `$brand-*` color variables in `custom.scss`
 - The `footer:` value in `_quarto.yml` without asking
 - `controls: false` in `_quarto.yml` — navigation arrows are disabled intentionally
@@ -268,12 +279,22 @@ If the user is asking what to *say* (not how to render), load
   break slides creates a visible rectangular artifact in rendered output (root cause: gradient layer
   boundaries interact with the sidebar stripe pseudo-element)
 - **`{footer="..."}` on headings does NOT work** — use `::: footer ... :::` div inside the slide body
-- **`{visibility="hidden"}` sections create blank slides in PDF** — accepted; do not try to hide them
-  with CSS (decktape uses the revealjs JS API, not DOM visibility)
+- **Content before the first heading becomes a blank slide** — anything between the YAML header and
+  the first `#`/`##` (even an HTML comment) renders as an empty, counted slide. Put comments under
+  the heading. (`{visibility="hidden"}` slides themselves are dropped from HTML and PDF cleanly.)
+- **Put `{{< countdown >}}` inside the `.exercise` div** — with `center: false` a slide's `<section>`
+  is full height, so a timer placed outside the block with `bottom="0"` lands on the footer rule.
+  Inside the div it anchors to the exercise block.
+- **Figure-first slides need exactly one image** — the layout relies on Quarto's auto-stretch, which
+  only fires for a lone image on the slide. With two images it falls back to a 480px height cap.
+- **Math is MathML, not MathJax** — `html-math-method: mathml` makes math render offline (MathJax
+  loads from a CDN even with `self-contained: true`, and `self-contained-math` did not change that
+  for revealjs on Quarto 1.7). MathJax extensions such as mhchem `\ce{}` are unavailable; a talk
+  that needs them sets `html-math-method: mathjax` in its own YAML and needs a network.
 - **Nested `em` font sizes compound** — only set `font-size` on the outermost wrapper div; inner
   elements should use `font-size: 1em` to inherit without multiplying
-- **Terminal chrome uses `pre.bash` not `:has(code.bash)`** — decktape's Chromium doesn't support
-  the `:has()` selector; always target the `<pre>` element's class directly
+- **The code language label uses `pre.bash` not `:has(code.bash)`** — decktape's Chromium doesn't
+  support the `:has()` selector; always target the `<pre>` element's class directly
 - **Brand bottom rule must sit ABOVE the footer row** — Quarto's default footer text is at
   `bottom: 18px` with a line-height that extends up to ~40px. If `.reveal::after` is positioned
   anywhere between ~10–45px, the rule collides with the footer text's ascenders and appears to
@@ -292,10 +313,10 @@ If the user is asking what to *say* (not how to render), load
   width, so portrait or tall screenshots blow past the bottom of the slide. Use
   `style="max-width: 100%; max-height: 540px; width: auto; height: auto;"` (or similar) to cap
   both dimensions. See the "Image — constrained for screenshots" pattern in `template.qmd`.
-- **Dense slides need `.text-sm`** — `.text-md` (default) is sized for 4–6 bullets. If you find
-  yourself adding a 5th or 6th column, a third short paragraph, or a callout *and* a stat-row,
-  switch the slide's outermost wrapper to `.text-sm` (0.65em) before trying to compress content.
-  Cheaper than rewording.
+- **Dense slides need `.text-sm`** — the base size (no wrapper) is sized for 4–6 bullets. If you
+  find yourself adding a 5th or 6th column, a third short paragraph, or a callout *and* a stat-row,
+  wrap the slide's content in `.text-sm` (0.85em) before trying to compress content.
+  Cheaper than rewording. Don't add `.text-md`: it is a no-op kept for older decks.
 - **reveal overrides code `font-size` and `white-space` — and decktape hides it.** reveal ships
   `.reveal pre { font-size: .55em }` and `.reveal pre.sourceCode code { white-space: pre }`, which
   outrank bare `pre`/`code` rules AND Quarto's `code-overflow: wrap`. So a plain `pre { font-size }`

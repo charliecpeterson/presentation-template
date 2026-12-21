@@ -40,6 +40,11 @@ cp "$TEMPLATE_DIR/content-design.md"  "$TARGET_DIR/content-design.md"
 cp "$TEMPLATE_DIR/build.sh"           "$TARGET_DIR/build.sh"
 chmod +x "$TARGET_DIR/build.sh"
 
+# _quarto.yml references the vendored extensions and assets/fonts/fonts.css, and
+# template.qmd references assets/ — the talk does not render without them.
+cp -R "$TEMPLATE_DIR/_extensions"     "$TARGET_DIR/_extensions"
+cp -R "$TEMPLATE_DIR/assets/."        "$TARGET_DIR/assets/"
+
 # CLAUDE.md is a symlink → AGENTS.md so Claude Code reads it natively.
 # Recreate the symlink in the target directory (don't dereference).
 ln -s AGENTS.md "$TARGET_DIR/CLAUDE.md"

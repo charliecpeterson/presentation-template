@@ -15,6 +15,7 @@ format:
     code-overflow: wrap
     code-copy: true
     self-contained: true
+    html-math-method: mathml
     slide-number: c/t
     show-slide-number: all
     date-format: "long"

@@ -731,6 +731,108 @@ div.sourceCode pre {
   strong { color: $brand-teal; }
 }
 
+// ── Statement slide ───────────────────────────────────────────────────────────
+// One sentence, large, and nothing competing with it. The heading IS the
+// statement; *emphasis* inside it turns teal. An optional paragraph below is
+// the supporting line.
+// Usage:  ## A job that asks for less *starts sooner* {.statement}
+//
+// Fixed top offset rather than vertical centering: every statement starts at
+// the same height, and it avoids `display: flex` on the <section>, which fights
+// the inline display value reveal sets to show and hide slides.
+.reveal .slides section.statement {
+  box-sizing: border-box;
+  padding-top: 170px;
+
+  h2 {
+    font-size: 2.5em;
+    line-height: 1.1;
+    letter-spacing: -0.022em;
+    max-width: 17em;
+    margin-bottom: 0.45em;
+
+    em { font-style: normal; color: $brand-teal; }
+  }
+
+  > p {
+    font-size: 1.1em;
+    color: $brand-mid;
+    max-width: 30em;
+  }
+}
+
+// ── Big number ────────────────────────────────────────────────────────────────
+// One headline figure with the sentence that gives it meaning. For a single
+// result; use .stat-row when there are two to four.
+// Usage:
+//   ::: {.big-number}
+//   **30×**
+//
+//   faster on one A100 than on 64 CPU cores
+//   :::
+.big-number {
+  margin: 0.2em 0 0.6em;
+
+  // The figure — wrap in ** ** in the markdown
+  p:first-child {
+    margin: 0;
+    line-height: 1;
+  }
+
+  strong {
+    font-size: 6.5em;
+    font-weight: 600;
+    color: $brand-teal;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  p:not(:first-child) {
+    font-size: 1.25em;
+    line-height: 1.3;
+    max-width: 19em;
+    margin: 0.3em 0 0;
+  }
+}
+
+// ── Figure-first slide ────────────────────────────────────────────────────────
+// The title states the finding; the figure is the evidence and takes the rest
+// of the slide. A paragraph after it is the caption or source line.
+// Usage:  ## ML jobs fill almost 90% of the GPU partition {.figure-first}
+//         <img src="assets/charts/sankey.svg" alt="…">
+//
+// Sizing is Quarto's auto-stretch: a lone image on a slide gets .r-stretch at
+// runtime and is given whatever height the title and caption leave over. The
+// slide box runs ~18px below the brand rule, so the bottom padding is what
+// keeps the figure and caption above it (stretch subtracts padding).
+.reveal .slides section.figure-first {
+  box-sizing: border-box;
+  padding-bottom: 34px;
+
+  h2 { margin-bottom: 0.5em; }
+
+  img {
+    display: block;
+    margin: 0;
+    max-width: 100%;               // a very wide figure is fitted, not clipped
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  // Not stretched (two images, or auto-stretch off): cap it instead.
+  img:not(.r-stretch) {
+    max-height: 480px;
+    width: auto;
+    height: auto;
+  }
+
+  > p {
+    font-size: 0.72em;
+    color: $brand-mid;
+    margin: 0.5em 0 0;
+  }
+}
+
 // ── Pull quote ────────────────────────────────────────────────────────────────
 // Usage:
 //   ::: {.pull-quote}
@@ -831,9 +933,9 @@ div.sourceCode pre {
 // molecule under discussion while the data below changes). Fixed geometry so
 // the anchor is pixel-identical from slide to slide — no hand-copied .absolute
 // coordinates. Pair with {auto-animate=true} so it holds still across slides.
-// position: fixed, not absolute — reveal's center:true gives every section a
-// different style.top (computed from its content height), so an absolute pin
-// drifts between slides. The .slides wrapper carries a CSS transform, which
+// position: fixed, not absolute — on a centered slide ({.center}) reveal gives
+// the section a style.top computed from its content height, so an absolute pin
+// would drift between slides. The .slides wrapper carries a CSS transform, which
 // makes it the containing block for fixed descendants: the pin anchors to the
 // 1280×720 canvas itself, identical on every slide regardless of centering.
 .reveal img.context-pin {

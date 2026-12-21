@@ -20,13 +20,16 @@ removed there, update this file in the same commit.
 
 | Class      | Size   | When to use                             |
 |------------|--------|-----------------------------------------|
-| `.text-xs` | 0.62em | Dense tables, fine print, attribution   |
-| `.text-sm` | 0.65em | Supporting detail on busy slides        |
-| `.text-md` | 0.75em | **Default** for most content-heavy slides |
-| `.text-lg` | 0.90em | Slides with less content                |
-| `.text-xl` | 1.10em | Emphasis or key statements              |
+| `.text-xs` | 0.75em | Dense tables, fine print, attribution   |
+| `.text-sm` | 0.85em | Supporting detail on busy slides        |
+| `.text-md` | 1em    | The base size. A no-op, kept so older decks still render |
+| `.text-lg` | 1.15em | Slides with less content                |
+| `.text-xl` | 1.35em | Emphasis or key statements              |
 
-**Never** write `{style="font-size: 0.70em"}`. Use `{.text-md}` instead.
+The base size (26px root) is what a slide gets with **no wrapper**. Only wrap
+content to change it: `.text-sm` for a dense slide, `.text-lg` for a sparse one.
+
+**Never** write `{style="font-size: 0.70em"}`. Use `{.text-sm}` instead.
 
 ### Columns
 
@@ -42,29 +45,38 @@ Standard two-column pattern:
 ::::
 ```
 
-Common splits: 60/40, 50/50, 40/60. Don't use more than 3 columns.
+Common splits: 60/40, 50/50, 40/60. Don't use more than 3 columns. The gutter
+between columns comes from `custom.scss`; don't add padding by hand.
 
 ### Callouts
 
 Use `appearance="simple"` on **all** callouts. Four types:
 
-- `.callout-note` — general info (cyan border)
-- `.callout-tip` — best practice / shortcut (green border)
-- `.callout-warning` — gotcha or prerequisite (red border)
-- `.callout-important` — critical requirement
+- `.callout-note` — general info (teal title)
+- `.callout-tip` — best practice / shortcut (green title)
+- `.callout-warning` — gotcha or prerequisite (accent title and rule)
+- `.callout-important` — critical requirement (accent title and rule)
+
+They render as margin notes: a thin rule on the left, a coloured title, plain
+text. No box, fill, or icon. Give a callout a title (`### Title` as its first
+line) so its type still reads without the icon.
 
 ### Highlight boxes
 
-- `.highlight-box` — teal left border, light cyan background — key takeaways
-- `.accent-box` — red left border, light red background — warnings/caveats (use sparingly)
+- `.highlight-box` — teal rule above, no fill — key takeaways, column headers
+- `.accent-box` — accent rule above, no fill — warnings/caveats (use sparingly)
 
 ### Section breaks
 
-Use `# Section Title {background-color="#1C6D72"}` for section dividers.
+Use `# Section Title {background-color="#1C6D72"}` for section dividers. They
+are numbered automatically (`01`, `02`, …) by a CSS counter; the uncounted
+appendix divider gets no number.
 
 `# Overview {visibility="hidden"}` and `# Closing {visibility="hidden"}` ARE used at the top of
 the Overview and Closing sections — these are structurally required by revealjs to group `##` slides.
-They appear as blank slides in PDF export; this is an accepted limitation.
+Hidden slides are dropped from the HTML and the PDF entirely. Keep the YAML header
+followed directly by a heading: anything between them (even an HTML comment)
+renders as a blank slide.
 
 For an appendix/parking-lot of slides kept out of the main flow but still
 shippable, use `{visibility="uncounted"}` instead (on both the `#` divider and
@@ -76,17 +88,16 @@ section at the end of `template.qmd`.
 
 Always specify the language: ` ```{.python} `, ` ```{.bash} `, ` ```{.r} `
 
-The terminal chrome header bar (e.g. `$ _  BASH`, `>>>  PYTHON`) is automatic — no extra markup needed.
-Language labels come from the code fence class.
+A small lowercase language label (`bash`, `python`, `r`) appears at the top of the block
+automatically — no extra markup needed. It comes from the code fence class.
 
-For terminal output (dark background, green text), use ` ```{.output} `. This signals "what the user
-sees in the terminal", not code to type.
+For terminal output (dark background, light text, labeled `output`), use ` ```{.output} `. This
+signals "what the user sees in the terminal", not code to type.
 
 Long lines **wrap** at word boundaries rather than scrolling sideways — no horizontal scrollbar to
 fight on a slide (reveal's own `white-space: pre` is overridden in `custom.scss`; `code-overflow: wrap`
-alone doesn't win). The copy button is always-on (`code-copy: true`), styled as a white chip with a
-teal clipboard icon sitting just below the language-header bar — visible on both light code blocks and
-the dark `.output` block.
+alone doesn't win). The copy button is always-on (`code-copy: true`), a small light chip in the
+top-right of the label strip — visible on both light code blocks and the dark `.output` block.
 
 **Progressive highlight** — walk a block one region per click instead of splitting it across slides:
 
@@ -127,8 +138,9 @@ below the brand rule, small, and overrides the global footer for that slide.
 
 ### Scientific notation & math
 
-No setup needed — MathJax ships with revealjs and sub/superscript are on by default
-(with `self-contained: true` it all renders offline):
+No setup needed. Math is converted to MathML at render time
+(`html-math-method: mathml` in `_quarto.yml`), so it renders with no network and
+sub/superscript are on by default:
 
 ```markdown
 Water is H~2~O; the actinyl ion is AnO~2~^2+^.          <!-- ~sub~  ^super^ -->
@@ -138,6 +150,11 @@ Arrow: An^3+^ + 3 R^-^ $\rightarrow$ AnR~3~.
 
 $$ M_{ij} = \frac{Z_i Z_j}{R_{ij}} \quad (i \neq j) $$  <!-- $$…$$ display -->
 ```
+
+MathML covers ordinary LaTeX math but not MathJax extensions such as mhchem
+(`\ce{...}`), and it is drawn with the viewing machine's math font. A talk that
+needs those can set `html-math-method: mathjax` in its own YAML header; MathJax
+loads from a CDN, so that talk then needs a network connection in the room.
 
 ### Acknowledgments slide
 
@@ -159,7 +176,7 @@ talk, before the Questions slide. See the example in `template.qmd`.
 :::
 ```
 
-Renders with a large decorative `"` mark, italic body with cyan left border, small attribution line.
+Renders as large upright text under a dark rule, with a small gray attribution line.
 
 ### Numbered steps
 
@@ -183,7 +200,7 @@ Renders as `01 / 02 / 03` teal counters beside each step. Use with `{.slide-flow
 :::
 ```
 
-Each bullet becomes a milestone on a horizontal brand-gradient line, evenly
+Each bullet becomes a milestone on a horizontal teal line, evenly
 spaced in document order. The bold lead renders as the teal label above the
 description. 4–6 milestones fit comfortably; more get cramped. For dated
 history, roadmaps, or an agenda-with-dates. Undated process → `.steps`;
@@ -245,7 +262,53 @@ speedup
 :::
 ```
 
-Lays out horizontally. The `**bold**` text becomes the large metric; plain text is the label.
+Lays out horizontally, with a hairline between figures. The `**bold**` text becomes the large
+teal figure; plain text is the label. For two to four numbers; for one, use `.big-number`.
+
+### Big number
+
+```markdown
+## One GPU node replaces a 64-core CPU run
+
+::: {.big-number}
+**30×**
+
+faster on one A100 than on 64 CPU cores, at the same accuracy
+:::
+```
+
+One headline result, very large, with the sentence that gives it meaning. The
+`**bold**` first line is the figure; the paragraph after the blank line is the
+label. Composable: it can sit in a column beside a figure.
+
+### Statement slide
+
+```markdown
+## A job that asks for less *starts sooner* {.statement}
+
+Optional supporting line.
+```
+
+The heading itself is the statement, set large and lowered on the slide.
+`*Emphasis*` inside it renders teal, not italic. An optional paragraph below is
+a gray supporting line. Use for the one sentence a section exists to deliver;
+one per section at most.
+
+### Figure-first slide
+
+```markdown
+## ML jobs fill almost 90% of the GPU partition {.figure-first}
+
+<img src="assets/charts/sankey.svg" alt="…">
+
+Caption or source line.
+```
+
+The title states the finding and the figure takes the rest of the slide. Put
+exactly one image on the slide: Quarto's auto-stretch then sizes it to the
+space the title and caption leave. The paragraph after it is a small gray
+caption. Write the title as the sentence the figure proves, not as a label
+("Results").
 
 ### Status pills (for tables)
 
@@ -256,7 +319,15 @@ Lays out horizontally. The `**bold**` text becomes the large metric; plain text 
 | Partial feature | [Partial]{.pill-partial} | [Yes]{.pill-yes} |
 ```
 
-Three classes: `.pill-yes` (green), `.pill-partial` (amber), `.pill-no` (red).
+Three classes: `.pill-yes` (filled teal dot), `.pill-partial` (half-filled dot), `.pill-no`
+(empty gray dot, gray text). Each renders as a dot plus the word, so the state still reads in
+grayscale. The class names are kept from the earlier pill design.
+
+### Tables
+
+Tables use journal-style rules: heavy lines top and bottom, one under the header,
+light hairlines between rows, no fills. Right-align numeric columns in the
+markdown (`---:`); figures are tabular, so digits line up.
 
 ### Key finding box
 
@@ -266,7 +337,7 @@ Tool A achieves **~10x** speedup at comparable accuracy.
 :::
 ```
 
-Teal left border, light background, `KEY FINDING` label auto-prepended. Bold text renders in teal.
+Teal rule above, a small `Key finding` label auto-prepended, the statement in larger text. Bold text renders in teal.
 
 ### Scroll box (long code / transcripts)
 
@@ -366,8 +437,8 @@ export prints the layers overlapping — keep carousels optional to the point.
 Pins a small reference image (the molecule, the architecture, the dataset) at
 fixed top-right canvas coordinates across consecutive slides while the content
 below changes — the audience keeps orientation during a data walkthrough.
-Geometry lives in the class (capped 230×200px, `position: fixed` so reveal's
-per-slide vertical centering can't drift it). `{auto-animate=true}` on the
+Geometry lives in the class (capped 230×200px, `position: fixed` so it anchors
+to the canvas and can't drift, even on a `{.center}` slide). `{auto-animate=true}` on the
 whole run makes the transition seamless. The pin overlays the content area:
 keep pin-slide content in a ~75% column (or short lines) so nothing runs
 underneath it.
@@ -382,18 +453,20 @@ underneath it.
 2. step…
 
 Goal: what done looks like.
-:::
 
 {{< countdown "5:00" bottom="0" right="0" >}}
+:::
 ```
 
-`.exercise` is the do-it-now box: green EXERCISE chip, bold first line =
+`.exercise` is the do-it-now block: green rule and `Exercise` label, bold first line =
 title + time estimate, numbered steps, and a "Goal:" line so attendees know
 when they're done. The `countdown` shortcode (extension:
 `gadenbuie/countdown`, wired via `_extensions/`) drops a click-to-start timer;
 brand colors are configured under the `countdown:` key in `_quarto.yml`
 (idle teal → running green → warning amber → finished red). Position with
-`bottom`/`right`/`top`/`left` attributes.
+`bottom`/`right`/`top`/`left` attributes. Keep the shortcode **inside** the
+`.exercise` div so the timer anchors to the block; outside it, the timer
+anchors to the full-height slide and lands on the footer rule.
 
 ### Follow-along setup slide
 
@@ -529,13 +602,17 @@ slide pattern uses one by default — the running joke is a cat on the final sli
 
 - Keep bullets to 4–6 items max per column
 - Pair a list with a callout or image on most slides — avoid full-width bullet dumps
-- **No emoji in slide content.** For headings use the SVG icon classes below (or no
-  class); for status in tables use `.pill-yes/partial/no`; for emphasis use
+- **No emoji in slide content.** For status in tables use `.pill-yes/partial/no`; for emphasis use
   rough notation. Emoji only where they're the literal subject matter (e.g. a
   slide about chat reactions).
-- Wrap most slide content in `{.text-md}` unless the slide is sparse
+- Don't wrap content in a size class by default; the base size needs none. Reach for
+  `.text-sm` only when a slide is dense
 
 ### Heading icon classes — append to `## Title {.class}`
+
+**Off by default.** Titles are plain text. The classes below are harmless when
+icons are off, and render a small icon before the title when `$heading-icons`
+is set to `true` in `custom.scss`.
 
 | Class              | Icon           | Use for                                       |
 |--------------------|----------------|-----------------------------------------------|
@@ -552,12 +629,12 @@ slide pattern uses one by default — the running joke is a cat on the final sli
 | `{.slide-secure}`  | padlock        | auth, credentials, allocations                |
 | `{.slide-fix}`     | wrench         | troubleshooting, debugging, config            |
 | `{.slide-perf}`    | gauge          | performance, tuning, optimization             |
-| *(none)*           | vertical bar   | general content — default for anything else   |
+| *(none)*           | no icon        | general content — default for anything else   |
 
 Icons are Lucide-style 24×24 stroke SVGs inlined as data URIs in the
 `$slide-icons` map in `custom.scss` — adding one is a single map entry.
 
-Assign the icon by content type. Most slides use the default (no class).
+When icons are on, assign by content type. Most slides use the default (no class).
 
 ---
 
@@ -565,12 +642,19 @@ Assign the icon by content type. Most slides use the default (no class).
 
 | Variable        | Hex       | Use                             |
 |-----------------|-----------|---------------------------------|
-| `$brand-cyan`   | `#6AD1E3` | Sidebar gradient, callout-note  |
-| `$brand-green`  | `#21A364` | Sidebar gradient, callout-tip   |
-| `$brand-teal`   | `#1C6D72` | Section BG, h3, highlight-box   |
-| `$brand-dark`   | `#2a2a2a` | Body text                       |
+| `$brand-cyan`   | `#6AD1E3` | Sidebar gradient                |
+| `$brand-green`  | `#21A364` | Sidebar gradient, tip, exercise |
+| `$brand-teal`   | `#1C6D72` | Section BG, h3, emphasis, rules |
+| `$brand-dark`   | `#2a2a2a` | Body text, table rules          |
 | `$brand-accent` | `#E35B6A` | Warnings only (accent-box)      |
 | `$brand-link`   | `#0066cc` | Hyperlinks                      |
+
+Structure (hairlines, callout rules, table row lines) uses the neutral `$rule`
+and `$rule-soft` grays, so brand colour stays reserved for emphasis. The sidebar
+stripe is the only gradient in the deck; don't add others.
+
+Type is IBM Plex Sans and IBM Plex Mono, vendored in `assets/fonts/` and loaded
+through the `css:` entry in `_quarto.yml`, so a deck looks the same on any machine.
 
 ---
 
@@ -582,5 +666,5 @@ the suggested layout for each slide and flag if the deck has a long run of
 the same pattern.
 
 Good layout variety across a 10-slide section: 60/40 content → comparison A/B
-→ code slide → image + bullets → pull quote → metrics → steps → 60/40 content
-→ full-width statement → 50/50.
+→ code slide → figure-first → pull quote → big number → steps → 60/40 content
+→ statement → 50/50.
