@@ -1,6 +1,6 @@
 ---
-title: "Presentation Title"
-subtitle: "Subtitle or Workshop Name"
+title: "Pattern Gallery"
+subtitle: "One example of every slide pattern in this template"
 author: "Charles Peterson"
 date: today
 ---
@@ -8,7 +8,10 @@ date: today
 # Overview {visibility="hidden"}
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     STRUCTURE — keep and fill in for every talk
+     This file is the reference deck: one example of every pattern, to copy from.
+     Start a talk from template.qmd, not from here.
+
+     OPENING SLIDES
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 
@@ -97,7 +100,6 @@ Regenerate the QR for your repo:
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
      CONTENT PATTERNS
-     Delete what you don't need. Add section breaks as needed.
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 # Section One {background-color="#1C6D72"}
@@ -1308,7 +1310,7 @@ Use `{.slide-cluster}` for distributed computing, parallel jobs, and multi-node 
 :::
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     CLOSING — keep for every talk
+     CLOSING SLIDES
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 
@@ -1380,7 +1382,7 @@ Use `{.slide-cluster}` for distributed computing, parallel jobs, and multi-node 
      slide here {visibility="uncounted"} so it stays reachable but doesn't count
      toward the main talk's c/t slide number. To promote one into the talk, move
      it up into the relevant section and drop the attribute. Do NOT use
-     {visibility="hidden"} — that yields blank slides in the PDF.
+     {visibility="hidden"}: hidden slides are dropped from the HTML and PDF.
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 # Extra Slides {visibility="uncounted" background-color="#1C6D72"}

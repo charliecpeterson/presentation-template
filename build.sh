@@ -2,8 +2,8 @@
 # build.sh — render Quarto slides to HTML + PDF
 #
 # Usage:
-#   ./build.sh              # auto-detects the first *.qmd in current directory
-#   ./build.sh talk.qmd     # explicit file
+#   ./build.sh              # auto-detects the talk: the first *.qmd that isn't gallery.qmd
+#   ./build.sh talk.qmd     # explicit file (e.g. ./build.sh gallery.qmd)
 
 set -euo pipefail
 
@@ -11,9 +11,14 @@ set -euo pipefail
 if [[ $# -ge 1 ]]; then
   QMD="$1"
 else
-  QMD=$(ls *.qmd 2>/dev/null | head -1)
+  # gallery.qmd is the pattern reference, not the talk; it sorts before
+  # template.qmd, so skip it or it would be built by default.
+  QMD=""
+  for f in *.qmd; do
+    [[ -f "$f" && "$f" != "gallery.qmd" ]] && { QMD="$f"; break; }
+  done
   if [[ -z "$QMD" ]]; then
-    echo "ERROR: no .qmd file found in $(pwd)" >&2
+    echo "ERROR: no talk .qmd file found in $(pwd)" >&2
     exit 1
   fi
 fi

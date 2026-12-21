@@ -1,7 +1,9 @@
 # Quarto Presentation — Agent Instructions
 
-Quarto revealjs presentation template. Source file is `*.qmd`. Rendered output
-goes to `_output/` (or `docs/` if publishing to GitHub Pages).
+Quarto revealjs presentation template. The talk is `template.qmd` (or the file
+it was renamed to); `gallery.qmd` is a reference deck with one example of every
+pattern. Rendered output goes to `_output/` (or `docs/` if publishing to GitHub
+Pages).
 
 This file is the entry point for any agent (Claude Code, OpenCode, Qwen Code,
 Aider, etc.) working in this repo. `CLAUDE.md` is a symlink to this file so
@@ -34,8 +36,9 @@ rendering, the intent → pattern dispatch table, guardrails, and known gotchas.
 quarto preview presentation.qmd
 
 # One-shot render + PDF
-./build.sh                  # auto-detects *.qmd
+./build.sh                  # auto-detects the talk (skips gallery.qmd)
 ./build.sh my-talk.qmd      # explicit
+./build.sh gallery.qmd      # render the pattern reference
 
 # Screenshots for review (run from project dir)
 mkdir -p _screenshots/check
@@ -89,7 +92,7 @@ Two traps when confirming a `custom.scss` edit reached the output:
   not a plain `<style>` block.** Grepping `_output/*.html` for a selector or rule
   fails — `{` is `%7B`, spaces are `%20`, etc. To search it, decode the data URI
   first, e.g.
-  `python3 -c "import re,urllib.parse;h=open('_output/template.html').read();css=''.join(urllib.parse.unquote(x) for x in re.findall(r'data:text/css,([^\"]*)',h));print('rule' in css)"`.
+  `python3 -c "import re,urllib.parse;h=open('_output/gallery.html').read();css=''.join(urllib.parse.unquote(x) for x in re.findall(r'data:text/css,([^\"]*)',h));print('rule' in css)"`.
   Don't conclude a rule "didn't compile" from a raw grep — that's a false negative,
   not a stale cache.
 - **decktape screenshots are a print/export context.** Hover-only affordances and
@@ -127,7 +130,8 @@ no asset wrangling needed.
 | `CLAUDE.md`           | Symlink → `AGENTS.md` (so Claude Code loads it natively)        |
 | `slide-patterns.md`   | Layouts, CSS, components, brand colors — loaded when authoring  |
 | `content-design.md`   | Writing rules, narrative, deck review — loaded when writing     |
-| `template.qmd`        | Starting point — copy via `new-presentation.sh`, then edit      |
+| `template.qmd`        | Starter deck: a ~12-slide skeleton to fill in. The talk itself  |
+| `gallery.qmd`         | Reference deck: one example of every pattern, to copy from      |
 | `custom.scss`         | All styles — only file to edit for visual changes               |
 | `_quarto.yml`         | Quarto config — rarely needs editing                            |
 | `build.sh`            | Render HTML + produce PDF in one command (`./build.sh`)         |
@@ -136,8 +140,12 @@ no asset wrangling needed.
 | `assets/charts/`      | Brand-styled example chart SVGs + `make-examples.mjs` generator |
 | `assets/fonts/`       | Vendored IBM Plex Sans/Mono + `fonts.css` (loaded via `css:` in `_quarto.yml`) |
 
-`template.qmd` includes one example of every key slide pattern. Keep the slides
-you need, replace placeholder content.
+`template.qmd` is the talk: a short skeleton (overview, two sections, summary,
+acknowledgments, appendix) with instructive placeholders. `gallery.qmd` holds
+one example of every slide pattern; copy slides from it into the talk, and
+render it (`./build.sh gallery.qmd`) to check a `custom.scss` change against
+every component. A new pattern gets its example in `gallery.qmd`, not in the
+starter.
 
 ### Starting a new talk
 
@@ -291,6 +299,10 @@ If the user is asking what to *say* (not how to render), load
   loads from a CDN even with `self-contained: true`, and `self-contained-math` did not change that
   for revealjs on Quarto 1.7). MathJax extensions such as mhchem `\ce{}` are unavailable; a talk
   that needs them sets `html-math-method: mathjax` in its own YAML and needs a network.
+- **Mermaid diagrams are cramped in the PDF only** — in decktape's export the node boxes come out
+  narrower than their labels, so text overlaps the edges. On screen (including arriving at the
+  slide by normal navigation) the same diagram is laid out correctly. If the PDF handout matters
+  for a diagram, export it to `assets/*.svg` and reference it with `<img>`.
 - **Nested `em` font sizes compound** — only set `font-size` on the outermost wrapper div; inner
   elements should use `font-size: 1em` to inherit without multiplying
 - **The code language label uses `pre.bash` not `:has(code.bash)`** — decktape's Chromium doesn't
@@ -312,7 +324,7 @@ If the user is asking what to *say* (not how to render), load
 - **Tall images overflow without a height constraint** — `<img width="95%">` only constrains
   width, so portrait or tall screenshots blow past the bottom of the slide. Use
   `style="max-width: 100%; max-height: 540px; width: auto; height: auto;"` (or similar) to cap
-  both dimensions. See the "Image — constrained for screenshots" pattern in `template.qmd`.
+  both dimensions. See the "Image — constrained for screenshots" pattern in `gallery.qmd`.
 - **Dense slides need `.text-sm`** — the base size (no wrapper) is sized for 4–6 bullets. If you
   find yourself adding a 5th or 6th column, a third short paragraph, or a callout *and* a stat-row,
   wrap the slide's content in `.text-sm` (0.85em) before trying to compress content.

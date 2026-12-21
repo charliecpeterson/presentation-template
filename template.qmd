@@ -1,0 +1,190 @@
+---
+title: "Presentation Title"
+subtitle: "Subtitle or Workshop Name"
+author: "Charles Peterson"
+date: today
+---
+
+# Overview {visibility="hidden"}
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     Starter deck: the skeleton of a talk, ready to fill in.
+
+     Every other pattern (code, tables, charts, timelines, workshop blocks…) is
+     shown in gallery.qmd, with its markup in slide-patterns.md. Copy from there.
+     Writing rules are in content-design.md: a title is a sentence that states
+     the point, and a bullet is a claim, not a category.
+     ═══════════════════════════════════════════════════════════════════════════ -->
+
+## Overview
+
+:::: {.columns}
+::: {.column width="60%"}
+
+One or two sentences: what the audience will be able to do or decide by the end.
+
+**What we'll cover:**
+
+- First topic
+- Second topic
+- Third topic
+- Fourth topic
+
+:::
+::: {.column width="40%"}
+::: {.callout-note appearance="simple"}
+### Note
+An optional heads-up: prerequisites, timing, where the materials are.
+:::
+:::
+::::
+
+## Resources & Materials
+
+:::: {.columns}
+::: {.column width="60%"}
+
+**Slides & materials**
+
+- GitHub: [github.com/YOUR-ORG/REPO](https://github.com)
+- HTML: [your-org.github.io/REPO](https://github.com)
+
+**Contact:** [your@email.edu](mailto:your@email.edu)
+
+:::
+::: {.column width="40%"}
+::: {.center-content}
+<img src="assets/qr-materials.svg" style="width: 210px;" alt="QR code to the materials">
+
+::: {.text-sm}
+Point your phone here
+:::
+:::
+:::
+::::
+
+# First Section {background-color="#1C6D72"}
+
+## Write the title as the sentence this slide has to land
+
+:::: {.columns}
+::: {.column width="60%"}
+
+The body is the evidence for the title. State each point as a claim with its
+number, name, or example.
+
+- A specific fact: what changed, by how much
+- The mechanism behind it
+- What it means for the people in the room
+
+:::
+::: {.column width="40%"}
+::: {.callout-tip appearance="simple"}
+### In practice
+The side column holds one supporting thing: a caveat, a definition, a source.
+:::
+:::
+::::
+
+## State the finding here, and let the figure prove it {.figure-first}
+
+<img src="assets/charts/treemap.svg" alt="Placeholder figure: replace with your own">
+
+Caption or source for the figure. Replace the placeholder image with your own.
+
+## The one sentence this section exists to *deliver* {.statement}
+
+An optional supporting line. Use one statement slide per section at most.
+
+# Second Section {background-color="#1C6D72"}
+
+## Show the command, then what it prints
+
+```{.bash}
+example-tool --input data.csv --output results/
+```
+
+```{.output}
+Wrote 3 files to results/
+```
+
+## Put the headline result in the title
+
+::: {.big-number}
+**30×**
+
+what the number measures, and against what baseline
+:::
+
+# Closing {visibility="hidden"}
+
+## Summary
+
+:::: {.columns}
+::: {.column width="60%"}
+
+**What to take away:**
+
+- The main result, with its number
+- The one thing to do differently tomorrow
+
+**Next steps:**
+
+- Where to start: a link, a command, a person to ask
+
+:::
+::: {.column width="40%"}
+::: {.callout-note appearance="simple"}
+### Questions?
+
+[your@email.edu](mailto:your@email.edu)
+
+[github.com/YOUR-ORG](https://github.com)
+:::
+
+<!-- Closing-slide cat (swap for any in assets/personal/, or remove). -->
+<img src="assets/personal/cat-orange.jpg"
+     style="max-width: 100%; max-height: 230px; width: auto; height: auto; border-radius: 6px;">
+:::
+::::
+
+## Acknowledgments
+
+***Thanks to everyone who contributed.***
+
+::: {.text-sm}
+:::: {.columns}
+::: {.column width="60%"}
+
+**Collaborators**
+
+- Name One, Institution
+- Name Two, Institution
+
+:::
+::: {.column width="40%"}
+
+**Funding**
+
+- Grant / program one
+- Grant / program two
+
+:::
+::::
+:::
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     EXTRA SLIDES / APPENDIX
+     Parking lot for slides cut from the main flow: backup detail, answers to
+     likely questions, material to browse afterward. Mark each one (and the
+     divider) {visibility="uncounted"} so it ships but doesn't count toward the
+     slide number. Do NOT use {visibility="hidden"}: hidden slides are dropped.
+     ═══════════════════════════════════════════════════════════════════════════ -->
+
+# Extra Slides {visibility="uncounted" background-color="#1C6D72"}
+
+## Parked slide {visibility="uncounted"}
+
+A slide cut from the main flow but kept for a likely question or for people
+reading the deck afterward. To bring it back, move it up into a section and
+remove `{visibility="uncounted"}`.

@@ -55,6 +55,9 @@ sed \
   -e "s/Subtitle or Workshop Name/$SUBTITLE/" \
   "$TEMPLATE_DIR/template.qmd" > "$TARGET_DIR/$DIR_NAME.qmd"
 
+# The pattern reference travels with the talk, to copy slides from.
+cp "$TEMPLATE_DIR/gallery.qmd"        "$TARGET_DIR/gallery.qmd"
+
 echo "Created: $TARGET_DIR"
 echo "Main file: $TARGET_DIR/$DIR_NAME.qmd"
 echo ""

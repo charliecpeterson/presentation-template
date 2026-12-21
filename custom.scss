@@ -253,11 +253,10 @@ $slide-icons: (
 }
 
 // ── Section title slides ──────────────────────────────────────────────────────
-// Left-aligned like every other title. The number is a CSS counter over the
-// section dividers in the main flow; the uncounted appendix divider is skipped.
-// Vertical centering comes from Quarto's `center-title-slide` default.
-.reveal .slides { counter-reset: part; }
-
+// Left-aligned like every other title, under a hairline. Vertical centering
+// comes from Quarto's `center-title-slide` default.
+// No automatic section numbers: a CSS counter skips display:none elements, and
+// reveal hides off-screen slides that way, so the count came out wrong.
 .reveal .slides section.title-slide.level1 {
   text-align: left;
 
@@ -268,22 +267,8 @@ $slide-icons: (
     line-height: 1.06;
     letter-spacing: -0.022em;
     margin: 0;
-    padding-top: 0.3em;
+    padding-top: 0.45em;
     border-top: 1px solid rgba(#ffffff, 0.5);
-  }
-
-  &:not([data-visibility]) {
-    counter-increment: part;
-
-    h1::before {
-      content: counter(part, decimal-leading-zero);
-      display: block;
-      font-size: 0.3em;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      color: rgba(#ffffff, 0.75);
-      margin-bottom: 1.1em;
-    }
   }
 }
 

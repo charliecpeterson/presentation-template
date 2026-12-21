@@ -9,7 +9,7 @@ dispatch table. See `content-design.md` for what to *write* on slides
 (narrative arc, anti-patterns).
 
 This file is the source of truth for slide markup. Keep it in sync with
-`template.qmd` and `custom.scss` — when a class is added, renamed, or
+`gallery.qmd` and `custom.scss` — when a class is added, renamed, or
 removed there, update this file in the same commit.
 
 ---
@@ -68,9 +68,9 @@ line) so its type still reads without the icon.
 
 ### Section breaks
 
-Use `# Section Title {background-color="#1C6D72"}` for section dividers. They
-are numbered automatically (`01`, `02`, …) by a CSS counter; the uncounted
-appendix divider gets no number.
+Use `# Section Title {background-color="#1C6D72"}` for section dividers. The
+title renders left-aligned under a hairline. Sections are not numbered; if a
+talk wants numbers, write them in the title.
 
 `# Overview {visibility="hidden"}` and `# Closing {visibility="hidden"}` ARE used at the top of
 the Overview and Closing sections — these are structurally required by revealjs to group `##` slides.
@@ -82,7 +82,7 @@ For an appendix/parking-lot of slides kept out of the main flow but still
 shippable, use `{visibility="uncounted"}` instead (on both the `#` divider and
 each `##` slide). Uncounted slides render, stay navigable, and ship in the PDF —
 they just don't count toward the `c/t` slide number. See the `# Extra Slides`
-section at the end of `template.qmd`.
+section at the end of `template.qmd` and `gallery.qmd`.
 
 ### Code blocks
 
@@ -160,7 +160,7 @@ loads from a CDN, so that talk then needs a network connection in the room.
 
 A 60/40 columns slide near the end: collaborators (with affiliations) on the left,
 funding/grants on the right, a one-line thanks above. Standard close for a research
-talk, before the Questions slide. See the example in `template.qmd`.
+talk, before the Questions slide. See the example in `gallery.qmd`.
 
 ---
 
