@@ -3,100 +3,61 @@ title: "Presentation Title"
 subtitle: "Subtitle or Workshop Name"
 author: "Charles Peterson"
 date: today
+# Optional image on the title slide (a render or figure from the work):
+# title-slide-attributes:
+#   data-background-image: assets/hero.png
+#   data-background-size: 36%
+#   data-background-position: 92% 45%
 ---
 
 # Overview {visibility="hidden"}
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     Starter deck: the skeleton of a talk, ready to fill in.
+     Starter deck: the skeleton of a technical talk, ready to fill in. It follows
+     the arc in content-design.md: problem, why it is hard, approach, evidence,
+     limits, next step. Rename the sections to suit the talk.
 
-     Every other pattern (code, tables, charts, timelines, workshop blocks…) is
-     shown in gallery.qmd, with its markup in slide-patterns.md. Copy from there.
-     Writing rules are in content-design.md: a title is a sentence that states
-     the point, and a bullet is a claim, not a category.
+     The default slide is a sentence title and one thing under it. Every other
+     pattern (columns, comparisons, timelines, workshop blocks…) is in
+     gallery.qmd, with its markup in slide-patterns.md. Copy one in only when
+     the content has that shape. For a workshop, start with Resources &
+     Materials, Follow Along and the exercise block from the gallery.
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 ## Overview
 
-:::: {.columns}
-::: {.column width="60%"}
-
-One or two sentences: what the audience will be able to do or decide by the end.
-
-**What we'll cover:**
+One or two sentences: what the audience will know or be able to do by the end.
 
 - First topic
 - Second topic
 - Third topic
-- Fourth topic
 
-:::
-::: {.column width="40%"}
-::: {.callout-note appearance="simple"}
-### Note
-An optional heads-up: prerequisites, timing, where the materials are.
-:::
-:::
-::::
+# Problem {background-color="#1C6D72"}
 
-## Resources & Materials
+## State the problem as a sentence, with its scale
 
-:::: {.columns}
-::: {.column width="60%"}
+What cannot be computed, measured, or done today, and what that costs.
 
-**Slides & materials**
+- How large, how slow, or how wrong: give the number
+- Who runs into it, and when
+- What a solution would make possible
 
-- GitHub: [github.com/YOUR-ORG/REPO](https://github.com)
-- HTML: [your-org.github.io/REPO](https://github.com)
+## Say why the obvious approach falls short
 
-**Contact:** [your@email.edu](mailto:your@email.edu)
+One reason, shown. A figure or a single number does more here than a list.
 
-:::
-::: {.column width="40%"}
-::: {.center-content}
-<img src="assets/qr-materials.svg" style="width: 210px;" alt="QR code to the materials">
+- What people try first
+- Where it breaks, and at what size or accuracy
 
-::: {.text-sm}
-Point your phone here
-:::
-:::
-:::
-::::
+# Approach {background-color="#1C6D72"}
 
-# First Section {background-color="#1C6D72"}
+## Say what the method does, starting with what is new
 
-## Write the title as the sentence this slide has to land
+Lead with the mechanism. Name the standard parts and move on.
 
-:::: {.columns}
-::: {.column width="60%"}
-
-The body is the evidence for the title. State each point as a claim with its
-number, name, or example.
-
-- A specific fact: what changed, by how much
-- The mechanism behind it
-- What it means for the people in the room
-
-:::
-::: {.column width="40%"}
-::: {.callout-tip appearance="simple"}
-### In practice
-The side column holds one supporting thing: a caveat, a definition, a source.
-:::
-:::
-::::
-
-## State the finding here, and let the figure prove it {.figure-first}
-
-<img src="assets/charts/treemap.svg" alt="Placeholder figure: replace with your own">
-
-Caption or source for the figure. Replace the placeholder image with your own.
-
-## The one sentence this section exists to *deliver* {.statement}
-
-An optional supporting line. Use one statement slide per section at most.
-
-# Second Section {background-color="#1C6D72"}
+- The new step, in one line
+- What it replaces
+- What it assumes
 
 ## Show the command, then what it prints
 
@@ -108,6 +69,14 @@ example-tool --input data.csv --output results/
 Wrote 3 files to results/
 ```
 
+# Results {background-color="#1C6D72"}
+
+## State the finding here, and let the figure prove it {.figure-first}
+
+<img src="assets/charts/scaling.svg" alt="Placeholder figure: replace with your own">
+
+Caption or source. Replace the placeholder; `assets/deck.mplstyle` makes a matplotlib figure match the slides.
+
 ## Put the headline result in the title
 
 ::: {.big-number}
@@ -116,6 +85,18 @@ Wrote 3 files to results/
 what the number measures, and against what baseline
 :::
 
+## Say where it does not work
+
+Specialists look for this slide. Be as specific here as on the result slides.
+
+- The case where the result fails or was not tested
+- What you would not trust it for yet
+- What would change the conclusion
+
+## The one sentence this talk exists to *deliver* {.statement}
+
+An optional supporting line. Use one statement slide per talk, two at most.
+
 # Closing {visibility="hidden"}
 
 ## Summary
@@ -123,28 +104,19 @@ what the number measures, and against what baseline
 :::: {.columns}
 ::: {.column width="60%"}
 
-**What to take away:**
-
 - The main result, with its number
-- The one thing to do differently tomorrow
+- The limit that matters most
+- What comes next
 
-**Next steps:**
+**Paper, code, data:** [github.com/YOUR-ORG/REPO](https://github.com)
 
-- Where to start: a link, a command, a person to ask
+**Contact:** [your@email.edu](mailto:your@email.edu)
 
 :::
 ::: {.column width="40%"}
-::: {.callout-note appearance="simple"}
-### Questions?
-
-[your@email.edu](mailto:your@email.edu)
-
-[github.com/YOUR-ORG](https://github.com)
-:::
-
 <!-- Closing-slide cat (swap for any in assets/personal/, or remove). -->
 <img src="assets/personal/cat-orange.jpg"
-     style="max-width: 100%; max-height: 230px; width: auto; height: auto; border-radius: 6px;">
+     style="max-width: 100%; max-height: 300px; width: auto; height: auto; border-radius: 6px;">
 :::
 ::::
 

@@ -1,0 +1,68 @@
+# Matplotlib style that matches the slide deck: same typeface, colours and rule
+# weights, sized so a saved figure fills a figure-first slide.
+#
+#   from matplotlib import font_manager, pyplot as plt
+#   for f in ("Regular", "SemiBold"):
+#       font_manager.fontManager.addfont(f"assets/fonts/IBMPlexSans-{f}.ttf")
+#   plt.style.use("assets/deck.mplstyle")
+#   ...
+#   fig.savefig("assets/my-figure.svg")
+#
+# A worked example is assets/charts/make-plot-example.py.
+
+# ── Type ──────────────────────────────────────────────────────────────────────
+font.family:        IBM Plex Sans
+font.size:          15
+axes.labelsize:     15
+axes.titlesize:     15
+axes.titleweight:   600
+axes.titlelocation: left
+xtick.labelsize:    13
+ytick.labelsize:    13
+legend.fontsize:    13
+mathtext.fontset:   stixsans
+
+# ── Colour ────────────────────────────────────────────────────────────────────
+# Teal for the series that carries the point, then the chart trio (validated
+# for colour-blind separation), then gray for context. Label lines directly
+# instead of adding a legend.
+axes.prop_cycle:    cycler('color', ['1C6D72', 'E0A32E', 'E35B6A', '0093A1', '8a9498'])
+text.color:         2a2a2a
+axes.labelcolor:    2a2a2a
+axes.edgecolor:     2a2a2a
+xtick.color:        666666
+ytick.color:        666666
+xtick.labelcolor:   2a2a2a
+ytick.labelcolor:   2a2a2a
+
+# ── Frame and grid ────────────────────────────────────────────────────────────
+axes.spines.top:    False
+axes.spines.right:  False
+axes.linewidth:     1.0
+axes.grid:          True
+axes.grid.axis:     y
+axes.axisbelow:     True
+grid.color:         e4e8ea
+grid.linewidth:     0.8
+xtick.major.size:   4
+ytick.major.size:   0
+legend.frameon:     False
+
+# ── Marks ─────────────────────────────────────────────────────────────────────
+lines.linewidth:        2.6
+lines.markersize:       7
+lines.solid_capstyle:   round
+patch.linewidth:        0
+
+# ── Output ────────────────────────────────────────────────────────────────────
+# 9.6 x 5.0 in is the area a figure-first slide leaves under a one-line title.
+# Text is saved as outlines, so the SVG looks the same on any machine.
+figure.figsize:         9.6, 5.0
+figure.dpi:             100
+figure.facecolor:       none
+axes.facecolor:         none
+savefig.format:         svg
+savefig.bbox:           tight
+savefig.pad_inches:     0.05
+savefig.transparent:    True
+svg.fonttype:           path

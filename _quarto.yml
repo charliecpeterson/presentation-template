@@ -6,6 +6,8 @@ format:
   revealjs:
     theme: [default, custom.scss]
     css: assets/fonts/fonts.css
+    highlight-style: assets/deck.theme
+    include-after-body: assets/section-footer.html
     filters:
       - roughnotation
     revealjs-plugins:

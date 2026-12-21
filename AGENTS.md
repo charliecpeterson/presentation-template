@@ -18,7 +18,7 @@ actually needs it — they're long enough that preemptive loading wastes
 context on small models.
 
 - **`slide-patterns.md`** — Layout palette, CSS classes, components, brand
-  colors, heading icons. Load when authoring or modifying slide structure
+  colors. Load when authoring or modifying slide structure
   or visuals.
 - **`content-design.md`** — What to actually *write* on slides: narrative
   arc, writing rules, anti-patterns, deck review. Load when designing slide
@@ -81,8 +81,9 @@ images + callout):
 - **No horizontal scrollbar** on code blocks (you can't use it mid-talk).
 - **Readable sizes** — code and body text legible from the back of a room; bump a
   dense slide to `.text-sm` rather than cramming.
-- **Layout variety** — no more than two slides of the same layout in a row (see
-  `content-design.md` for the engagement rule).
+- **Consistency and restraint** — the same kind of content uses the same pattern
+  throughout, and nothing on a slide is there only for decoration (see the default
+  rule under the pattern catalog below).
 
 ### Verifying a CSS / visual change actually landed
 
@@ -130,17 +131,21 @@ no asset wrangling needed.
 | `CLAUDE.md`           | Symlink → `AGENTS.md` (so Claude Code loads it natively)        |
 | `slide-patterns.md`   | Layouts, CSS, components, brand colors — loaded when authoring  |
 | `content-design.md`   | Writing rules, narrative, deck review — loaded when writing     |
-| `template.qmd`        | Starter deck: a ~12-slide skeleton to fill in. The talk itself  |
+| `template.qmd`        | Starter deck: a 14-slide skeleton of a technical talk. The talk itself |
 | `gallery.qmd`         | Reference deck: one example of every pattern, to copy from      |
 | `custom.scss`         | All styles — only file to edit for visual changes               |
 | `_quarto.yml`         | Quarto config — rarely needs editing                            |
 | `build.sh`            | Render HTML + produce PDF in one command (`./build.sh`)         |
 | `new-presentation.sh` | Scaffold a new talk (`./new-presentation.sh <dir> "Title"`)     |
 | `_extensions/`        | Vendored Quarto extensions (roughnotation, highlightword, chat-bubbles, countdown) — snapshot copies, committed |
-| `assets/charts/`      | Brand-styled example chart SVGs + `make-examples.mjs` generator |
-| `assets/fonts/`       | Vendored IBM Plex Sans/Mono + `fonts.css` (loaded via `css:` in `_quarto.yml`) |
+| `assets/charts/`      | Example chart SVGs + their generators (`make-examples.mjs`, `make-plot-example.py`) |
+| `assets/deck.mplstyle`| Matplotlib style so plots match the slides (type, colours, size) |
+| `assets/deck.theme`   | Syntax-highlighting colours (`highlight-style` in `_quarto.yml`) |
+| `assets/section-footer.html` | Script that puts the current section title in the footer |
+| `assets/fonts/`       | Vendored IBM Plex: woff2 + `fonts.css` for the deck, TTF for matplotlib, small subsets embedded in chart SVGs |
 
-`template.qmd` is the talk: a short skeleton (overview, two sections, summary,
+`template.qmd` is the talk: a short skeleton that follows the technical-talk
+arc (overview, problem, approach, results with a limits slide, summary,
 acknowledgments, appendix) with instructive placeholders. `gallery.qmd` holds
 one example of every slide pattern; copy slides from it into the talk, and
 render it (`./build.sh gallery.qmd`) to check a `custom.scss` change against
@@ -190,54 +195,68 @@ HTML and the PDF entirely, so they don't ship. `uncounted` is the one to use.
 
 ## Slide-type catalog — intent → pattern
 
-When the user describes a slide, match it here, then load `slide-patterns.md`
-for the markup detail.
+**The default slide is a sentence title and one thing under it:** a figure, a
+code block, a table, an equation, or three to five lines of text. Start from the
+core patterns. Use an occasional pattern only when the content has that shape
+(a comparison, a sequence, a quote), never to make a deck look more varied. The
+same kind of content should look the same every time it appears.
+
+Side callouts, boxes, and stat rows are occasional. A slide does not need one.
+
+### Core — a technical talk is built from these
 
 | Goal / User says…                                  | Pattern to use                              |
 |----------------------------------------------------|---------------------------------------------|
-| "Introduce the talk / agenda"                      | Overview slide (60/40, topics + note)       |
+| "Introduce the talk / agenda"                      | Overview slide                              |
+| "Start a new major section"                        | `# Title {background-color="#1C6D72"}`      |
+| "Make a point" (the default)                       | Plain slide: sentence title + 3–5 lines     |
+| "Show a result / plot / diagram"                   | Figure-first, `## Finding {.figure-first}`  |
+| "Show a shell command or code"                     | Code block — language auto-labeled          |
+| "Show a command AND its output"                    | Code block + ` ```{.output} ` block         |
+| "Show numbers in a table"                          | Markdown table, `---:` on numeric columns   |
+| "Chemistry / math: sub/superscript, equations"     | `~x~` `^x^`, `$…$` inline, `$$…$$` display   |
+| "One sentence the audience must remember"          | Statement slide, `## Sentence {.statement}` |
+| "One headline number"                              | `.big-number`                               |
+| "Cite the paper a figure/result came from"         | `::: footer` citation (repeat per section)   |
+| "Wrap up / final slide"                            | Summary slide (takeaways + contact)         |
+| "Acknowledgments / contributors + funding"         | Acknowledgments slide                       |
+| "Add speaker notes / presenter cues"               | `::: {.notes}` div (presenter view only)    |
+
+### Occasional — only when the content has this shape
+
+| Goal / User says…                                  | Pattern to use                              |
+|----------------------------------------------------|---------------------------------------------|
 | "Show where materials are / links"                 | Resources & Materials slide                 |
-| "Wrap up / final slide"                            | Summary slide (takeaways + contact callout) |
+| "Main content + a note on the side"                | Two-Column 60/40 with a callout             |
 | "Explain a concept with two sides"                 | Two-Column 50/50                            |
-| "Main content + a callout on the side"             | Two-Column 60/40                            |
 | "Compare two options / before vs after"            | Comparison slide (highlight/accent box)     |
 | "Compare three options / show a spectrum"          | Three-Column 33/33/33 (`.text-sm`)          |
 | "Show several A-vs-B examples on one slide"        | Stacked Comparisons (multiple A/B rows)     |
-| "Quick numbered list of steps"                     | `.steps` list, `{.slide-flow}` heading      |
-| "Walk through a process with descriptions"         | Step-by-Step prose slide, `{.slide-flow}`   |
+| "Quick numbered list of steps"                     | `.steps` list                               |
+| "Walk through a process with descriptions"         | Step-by-Step prose slide                    |
 | "Show a diagram / screenshot with notes"           | Image + Caption (60/40)                     |
 | "Walk through a real screenshot of a tool / demo"  | Big Screenshot + Bullets (55/45, `.text-sm`)|
 | "Tall portrait screenshot (terminal, chat, mobile)"| Image — constrained for screenshots         |
-| "Quote a finding / cite a paper"                   | `.pull-quote` block (65/35)                 |
-| "Show Python / R / code example"                   | Code block — language auto-labeled          |
-| "Show a shell command"                             | Code block `.bash` — labeled `bash`         |
-| "Show a command AND its output"                    | Code block + ` ```{.output} ` block         |
+| "A render, spectrum, or micrograph on black"       | Dark slide, `{background-color="#14181a"}`  |
+| "Put an image on the title slide"                  | `title-slide-attributes` in the YAML header |
+| "Quote a finding / cite a paper"                   | `.pull-quote` block                         |
 | "Walk through code line-by-line on click"          | Code block + `code-line-numbers="1\|3-5\|8"` |
 | "Morph code/box/diagram between two slides"        | Two `##` slides, both `{auto-animate=true}`  |
 | "Compare code in two languages"                    | Two-column 50/50 with code blocks           |
-| "One sentence the audience must remember"          | Statement slide, `## Sentence {.statement}` |
-| "The figure / plot is the slide"                   | Figure-first, `## Finding {.figure-first}`  |
-| "One headline number"                              | `.big-number`                               |
+| "Highlight one word in a code block on click"      | `.highlightword` fragment div               |
+| "Long code / transcript / SKILL.md to scroll"      | `.scroll-box` (or `.scroll-box.prose`)      |
 | "Display 2–4 key numbers / metrics"                | `.stat-row` + `.stat-card`                  |
 | "Feature comparison table"                         | Table + `.pill-yes/partial/no`              |
 | "Dense matrix / 20+ row table"                     | `.table-compact` wrapper (inside `.text-xs`)|
-| "Long code / transcript / SKILL.md to scroll"      | `.scroll-box` (or `.scroll-box.prose`)      |
-| "Screenshot with callout labels on it"             | `.annotated-shot` + `.shot-label` chips      |
 | "Highlight a single key result"                    | `.key-finding` box                          |
 | "Highlight a takeaway"                             | `.highlight-box`                            |
 | "Warn about a gotcha"                              | `.callout-warning` or `.accent-box`         |
 | "Cite a source on just this slide"                 | `::: footer` div at bottom of slide         |
-| "Cite the paper a figure/result came from"         | `::: footer` citation (repeat per section)   |
-| "Chemistry / math: sub/superscript, equations"     | `~x~` `^x^`, `$…$` inline, `$$…$$` display   |
-| "Acknowledgments / contributors + funding"         | Acknowledgments slide (60/40 columns)        |
 | "Reveal bullets one at a time"                     | `. . .` fragments between bullet groups     |
 | "Circle / underline / highlight a phrase on click" | `[...]{.rn-fragment}` (rough notation)      |
-| "Highlight one word in a code block on click"      | `.highlightword` fragment div               |
-| "Show a chat / AI-assistant conversation"          | `.chat` + `.bubble-left/right` bubbles      |
-| "Hands-on exercise / now you try it"               | `.exercise` block (+ countdown timer)       |
-| "Give attendees a timed break / task timer"        | `{{< countdown "5:00" >}}` shortcode        |
-| "Workshop setup / follow-along / login steps"      | Follow Along slide (steps + QR)             |
+| "Screenshot with callout labels on it"             | `.annotated-shot` + `.shot-label` chips      |
 | "Page through several screenshots in place"        | Screenshot carousel (`.r-stack` + fragments)|
+| "Toggle two images/versions in the same spot"      | `.r-stack` + fade fragments (swap in place) |
 | "Keep the molecule/system visible across slides"   | `.context-pin` image + auto-animate         |
 | "Center / size a screenshot"                       | `.img-frame` (`.short`/`.tall`), `.center-content` |
 | "Draw an architecture / pipeline / flow diagram"   | ```` ```{mermaid} ```` block (brand-themed) |
@@ -245,11 +264,12 @@ for the markup detail.
 | "Part-to-whole or hierarchy chart (not a pie)"     | treemap/sunburst SVG (`assets/charts/`)     |
 | "Show quantity flowing between stages"             | sankey SVG (`assets/charts/`)               |
 | "Value over a sampled 2-D space"                   | voronoi SVG (`assets/charts/`)              |
-| "Toggle two images/versions in the same spot"      | `.r-stack` + fade fragments (swap in place) |
-| "Add speaker notes / presenter cues"               | `::: {.notes}` div (presenter view only)    |
+| "Show a chat / AI-assistant conversation"          | `.chat` + `.bubble-left/right` bubbles      |
+| "Hands-on exercise / now you try it"               | `.exercise` block (+ countdown timer)       |
+| "Give attendees a timed break / task timer"        | `{{< countdown "5:00" >}}` shortcode        |
+| "Workshop setup / follow-along / login steps"      | Follow Along slide (steps + QR)             |
 | "Scatter logos / place things at exact spots"      | `.absolute` (top/left/right/bottom + width)  |
 | "Cat / personal photo on the closing slide"        | `assets/personal/` (see its README)          |
-| "Start a new major section"                        | `# Title {background-color="#1C6D72"}`      |
 
 If the user is asking what to *say* (not how to render), load
 `content-design.md` instead.
@@ -258,14 +278,15 @@ If the user is asking what to *say* (not how to render), load
 
 ## What NOT to change
 
-- `.reveal::before` (left sidebar stripe) — core brand element
+- `.reveal::before` (left sidebar stripe) — a slim flat teal bar, the deck's one
+  signature. Don't widen it, add a gradient, or add other persistent chrome.
 - `.reveal::after` (bottom rule) — a neutral hairline. Position
   (`bottom: 52px`) is intentional: the rule sits *above* the footer metadata
   row (Quarto's footer text, per-slide `::: footer` citations, slide number —
   all at ~10–18px from bottom) and acts as the visual divider between them.
   Per-slide `::: footer` citations render below the rule, overriding the
   default footer for that slide. Do not move the rule back over the footer text.
-- The flat, rule-based look: no gradients other than the sidebar stripe, no
+- The flat, rule-based look: no gradients, no
   tinted boxes with a coloured left border, no drop shadows, no decoration on
   slide titles. New components draw structure with `$rule` / `$rule-soft`
   hairlines and type, and keep brand colour for emphasis.
@@ -274,7 +295,9 @@ If the user is asking what to *say* (not how to render), load
   are centered by Quarto's `center-title-slide` default, and a single slide can
   opt in with `{.center}`.
 - The `$brand-*` color variables in `custom.scss`
-- The `footer:` value in `_quarto.yml` without asking
+- The `footer:` value in `_quarto.yml` without asking. It is the fallback text;
+  inside a titled section the footer shows that section's title instead
+  (`assets/section-footer.html`), and a slide's `::: footer` overrides both.
 - `controls: false` in `_quarto.yml` — navigation arrows are disabled intentionally
 - Global `scrollable` is intentionally OFF — do not re-add `scrollable: true`. It puts a
   second scrollbar on the *slide* on top of any `.scroll-box`'s inner one (the "two sliders"
@@ -303,6 +326,10 @@ If the user is asking what to *say* (not how to render), load
   narrower than their labels, so text overlaps the edges. On screen (including arriving at the
   slide by normal navigation) the same diagram is laid out correctly. If the PDF handout matters
   for a diagram, export it to `assets/*.svg` and reference it with `<img>`.
+- **An SVG shown with `<img>` cannot use the deck's web fonts** — its text falls back to a system
+  font unless the file carries the font itself. The chart generator embeds a Plex subset; a
+  matplotlib figure saved with `assets/deck.mplstyle` stores text as outlines. Hand-made SVGs
+  need one or the other.
 - **Nested `em` font sizes compound** — only set `font-size` on the outermost wrapper div; inner
   elements should use `font-size: 1em` to inherit without multiplying
 - **The code language label uses `pre.bash` not `:has(code.bash)`** — decktape's Chromium doesn't
@@ -350,4 +377,6 @@ If the user is asking what to *say* (not how to render), load
 - **Restructure**: "Move the resources slide to the end"
 - **Render + review**: "Render and show me how slide N looks" — run `./build.sh`, screenshot
   with decktape, read the PNG images
+- **Make a figure for a slide**: plot with `assets/deck.mplstyle` (see
+  `assets/charts/make-plot-example.py`), save as SVG under `assets/`, show it on a figure-first slide
 - **Plan a new talk from scratch**: load `content-design.md` and run the quick-start prompts

@@ -14,6 +14,34 @@ removed there, update this file in the same commit.
 
 ---
 
+## Start here: the default slide
+
+A slide is a sentence title and one thing under it: a figure, a code block, a
+table, an equation, or three to five lines of text.
+
+```markdown
+## Write the title as the claim, then give the evidence
+
+- State each point as a claim, with its number, name, or example
+- Three to five lines. More than that is two slides
+```
+
+**Core patterns** carry most of a technical talk: the plain slide above,
+figure-first, code + output, a table, an equation, a statement, a big number,
+section dividers, and the summary. `gallery.qmd` shows them first, under
+"Core Patterns".
+
+**Everything else is occasional.** Columns, callouts, boxes, stat rows,
+timelines, and the rest are for content that has that shape: a comparison goes
+in a comparison layout, a sequence goes in steps. Don't add a side callout or
+a box to fill space, and don't switch layouts to make a deck look varied.
+
+**Consistency rule:** the same kind of content looks the same every time. All
+results are figure-first, all commands are code + output, and so on. A run of
+six figure-first slides in a results section is correct.
+
+---
+
 ## Style & layout rules
 
 ### Font sizes — always use CSS classes, never inline styles
@@ -72,6 +100,11 @@ Use `# Section Title {background-color="#1C6D72"}` for section dividers. The
 title renders left-aligned under a hairline. Sections are not numbered; if a
 talk wants numbers, write them in the title.
 
+Inside a section, the footer shows that section's title in place of the
+`footer:` text from `_quarto.yml`, so the audience can see where they are in
+the talk. Slides outside a titled section (overview, summary) show the
+`footer:` text. The script is `assets/section-footer.html`.
+
 `# Overview {visibility="hidden"}` and `# Closing {visibility="hidden"}` ARE used at the top of
 the Overview and Closing sections — these are structurally required by revealjs to group `##` slides.
 Hidden slides are dropped from the HTML and the PDF entirely. Keep the YAML header
@@ -93,6 +126,10 @@ automatically — no extra markup needed. It comes from the code fence class.
 
 For terminal output (dark background, light text, labeled `output`), use ` ```{.output} `. This
 signals "what the user sees in the terminal", not code to type.
+
+Syntax colours are deliberately few: ink for code, gray for comments, teal for keywords, brown for
+strings and numbers. They live in `assets/deck.theme` (`highlight-style` in `_quarto.yml`). Don't
+swap in a stock highlight theme; they bring six or more colours.
 
 Long lines **wrap** at word boundaries rather than scrolling sideways — no horizontal scrollbar to
 fight on a slide (reveal's own `white-space: pre` is overridden in `custom.scss`; `code-overflow: wrap`
@@ -134,7 +171,8 @@ Do NOT use `{footer="..."}` as a heading attribute — it doesn't work in Quarto
 For a **research talk**, this is the citation pattern: put the paper a figure or
 result came from in `::: footer` and repeat the same citation on every slide of
 that section, so the source is always visible where the figure is. It renders
-below the brand rule, small, and overrides the global footer for that slide.
+below the brand rule, small, and overrides the default footer (section title or
+`footer:` text) for that slide.
 
 ### Scientific notation & math
 
@@ -188,7 +226,7 @@ Renders as large upright text under a dark rule, with a small gray attribution l
 :::
 ```
 
-Renders as `01 / 02 / 03` teal counters beside each step. Use with `{.slide-flow}` heading class.
+Renders as `01 / 02 / 03` teal counters beside each step.
 
 ### Timeline
 
@@ -224,6 +262,36 @@ architecture and pipeline structure; this replaces hand-authoring SVG diagram
 files for most cases (the never-inline-`<svg>` gotcha still applies to
 hand-written SVG). Size with `%%| fig-width: N`.
 
+### Plots that match the deck (matplotlib)
+
+```python
+from matplotlib import font_manager, pyplot as plt
+
+for f in ("Regular", "SemiBold"):
+    font_manager.fontManager.addfont(f"assets/fonts/IBMPlexSans-{f}.ttf")
+plt.style.use("assets/deck.mplstyle")
+
+fig, ax = plt.subplots()
+...
+fig.savefig("assets/my-figure.svg")
+```
+
+`assets/deck.mplstyle` sets the deck's typeface, colours, hairline grid, and a
+figure size that fills a figure-first slide (9.6 × 5.0 in) with text large
+enough to read from the back of a room. Text is saved as outlines, so the SVG
+looks the same on any machine. A figure that matches the slides is the main
+thing that makes a technical deck look made, not assembled.
+
+`assets/charts/make-plot-example.py` is a worked example (it made
+`scaling.svg`): one emphasized series, a gray reference line, direct labels
+instead of a legend, and the slide's number annotated on the plot. Run it with
+`uv run --no-project --with matplotlib python assets/charts/make-plot-example.py`.
+
+The first colour in the cycle is brand teal; use it for the series the slide
+is about and gray (`#8a9498`) for context. For figures made elsewhere (VMD,
+ORCA plots, a paper's PDF), match what you can: Plex or a plain sans, no
+title inside the image, transparent or white background.
+
 ### Chart figures (assets/charts/)
 
 ```markdown
@@ -246,6 +314,11 @@ Style contract baked into the generator: categorical trio `#0093A1 #E0A32E
 2px white gaps instead of borders, direct labels over legends, one emphasized
 series with the rest recessive. Keep those rules when adapting. Chart-choice
 guidance (which form for which data) lives in `content-design.md`.
+
+Each SVG embeds a small subset of IBM Plex Sans (about 20 KB), because an SVG
+shown through `<img>` cannot use the page's fonts. The generator reads the
+subsets from `assets/fonts/*-subset.woff2`. They cover Latin text and common
+symbols; a label with other characters falls back to Helvetica.
 
 ### Stat cards
 
@@ -297,9 +370,9 @@ one per section at most.
 ### Figure-first slide
 
 ```markdown
-## ML jobs fill almost 90% of the GPU partition {.figure-first}
+## Scaling stops paying off past 64 cores {.figure-first}
 
-<img src="assets/charts/sankey.svg" alt="…">
+<img src="assets/charts/scaling.svg" alt="…">
 
 Caption or source line.
 ```
@@ -309,6 +382,36 @@ exactly one image on the slide: Quarto's auto-stretch then sizes it to the
 space the title and caption leave. The paragraph after it is a small gray
 caption. Write the title as the sentence the figure proves, not as a label
 ("Results").
+
+### Dark slide
+
+```markdown
+## The f orbital sits on the metal {.figure-first background-color="#14181a"}
+
+<img src="assets/orbital-render.png" alt="…">
+
+Caption or source line.
+```
+
+Add `background-color="#14181a"` to any slide for a molecular render, a
+spectrum, or a micrograph that reads better on black. Text switches to light
+automatically, and the sidebar stripe and bottom rule are hidden. Combine it
+with `.figure-first` when the image is the slide. Use it for the image's sake;
+a dark slide with only text is a section divider.
+
+### Title slide image
+
+```yaml
+title-slide-attributes:
+  data-background-image: assets/hero.png
+  data-background-size: 36%
+  data-background-position: 92% 45%
+```
+
+Optional, in the talk's YAML header. Places one image on the right of the
+title slide; the title text then keeps to the left 54% so they never overlap.
+Use a render or figure from the work itself, not stock art. `template.qmd` has
+the block commented out; `gallery.qmd` has it live.
 
 ### Status pills (for tables)
 
@@ -600,41 +703,15 @@ slide pattern uses one by default — the running joke is a cat on the final sli
 
 ## Slide authoring guidelines
 
-- Keep bullets to 4–6 items max per column
-- Pair a list with a callout or image on most slides — avoid full-width bullet dumps
+- Start from the default slide (title + one thing). See "Start here" at the top
+- Keep bullets to 3–5 per slide. A plain full-width list is fine; a longer one is two slides
+- Don't add a callout, box, or image to fill space. An emptier slide is the better slide
 - **No emoji in slide content.** For status in tables use `.pill-yes/partial/no`; for emphasis use
   rough notation. Emoji only where they're the literal subject matter (e.g. a
   slide about chat reactions).
 - Don't wrap content in a size class by default; the base size needs none. Reach for
   `.text-sm` only when a slide is dense
-
-### Heading icon classes — append to `## Title {.class}`
-
-**Off by default.** Titles are plain text. The classes below are harmless when
-icons are off, and render a small icon before the title when `$heading-icons`
-is set to `true` in `custom.scss`.
-
-| Class              | Icon           | Use for                                       |
-|--------------------|----------------|-----------------------------------------------|
-| `{.slide-code}`    | `>_` terminal  | CLI commands, code examples, API usage        |
-| `{.slide-data}`    | bar chart      | results, benchmarks, performance tables       |
-| `{.slide-compute}` | CPU chip       | hardware, resource allocation, GPU specs      |
-| `{.slide-flow}`    | `>>` chevrons  | workflow, setup steps, numbered process       |
-| `{.slide-cluster}` | node triangle  | distributed, multi-node, parallel computing   |
-| `{.slide-ai}`      | bot head       | AI assistants, LLMs, agents                   |
-| `{.slide-storage}` | database       | data, filesystems, quotas                     |
-| `{.slide-doc}`     | document       | docs, papers, config files                    |
-| `{.slide-chem}`    | conical flask  | chemistry, experiments, simulations           |
-| `{.slide-net}`     | globe          | networking, APIs, remote access               |
-| `{.slide-secure}`  | padlock        | auth, credentials, allocations                |
-| `{.slide-fix}`     | wrench         | troubleshooting, debugging, config            |
-| `{.slide-perf}`    | gauge          | performance, tuning, optimization             |
-| *(none)*           | no icon        | general content — default for anything else   |
-
-Icons are Lucide-style 24×24 stroke SVGs inlined as data URIs in the
-`$slide-icons` map in `custom.scss` — adding one is a single map entry.
-
-When icons are on, assign by content type. Most slides use the default (no class).
+- Slide titles are plain text: no icons, no decoration
 
 ---
 
@@ -642,29 +719,18 @@ When icons are on, assign by content type. Most slides use the default (no class
 
 | Variable        | Hex       | Use                             |
 |-----------------|-----------|---------------------------------|
-| `$brand-cyan`   | `#6AD1E3` | Sidebar gradient                |
-| `$brand-green`  | `#21A364` | Sidebar gradient, tip, exercise |
-| `$brand-teal`   | `#1C6D72` | Section BG, h3, emphasis, rules |
+| `$brand-cyan`   | `#6AD1E3` | Links on dark slides            |
+| `$brand-green`  | `#21A364` | Tip callouts, exercise          |
+| `$brand-teal`   | `#1C6D72` | Sidebar bar, section BG, h3, emphasis |
 | `$brand-dark`   | `#2a2a2a` | Body text, table rules          |
 | `$brand-accent` | `#E35B6A` | Warnings only (accent-box)      |
 | `$brand-link`   | `#0066cc` | Hyperlinks                      |
 
 Structure (hairlines, callout rules, table row lines) uses the neutral `$rule`
-and `$rule-soft` grays, so brand colour stays reserved for emphasis. The sidebar
-stripe is the only gradient in the deck; don't add others.
+and `$rule-soft` grays, so brand colour stays reserved for emphasis. The deck
+has no gradients; the sidebar is a slim flat teal bar. Don't add any.
 
 Type is IBM Plex Sans and IBM Plex Mono, vendored in `assets/fonts/` and loaded
 through the `css:` entry in `_quarto.yml`, so a deck looks the same on any machine.
-
----
-
-## Layout variety — engagement rule
-
-Don't use the same layout more than two slides in a row. A monotonous deck
-loses the room even if the content is good. When writing slide content, note
-the suggested layout for each slide and flag if the deck has a long run of
-the same pattern.
-
-Good layout variety across a 10-slide section: 60/40 content → comparison A/B
-→ code slide → figure-first → pull quote → big number → steps → 60/40 content
-→ statement → 50/50.
+The same directory holds TTF copies for matplotlib and the subsets embedded in
+chart SVGs.

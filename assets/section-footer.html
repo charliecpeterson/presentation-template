@@ -1,0 +1,22 @@
+<script>
+// The footer shows the title of the section the current slide belongs to, so
+// the audience can tell where they are in the talk. Slides outside a titled
+// section (overview, summary) keep the `footer:` text from _quarto.yml, and a
+// slide's own `::: footer` citation still replaces all of this.
+(function () {
+  function update(slide) {
+    var p = document.querySelector('.footer.footer-default p');
+    if (!p || !slide) return;
+    if (p.dataset.fallback === undefined) p.dataset.fallback = p.textContent;
+    var stack = slide.parentElement.closest('section');
+    var h1 = stack && stack.querySelector(':scope > section.title-slide.level1 > h1');
+    if (!h1) p.textContent = p.dataset.fallback;
+    else p.textContent = slide.classList.contains('title-slide') ? '' : h1.textContent;
+  }
+  if (window.Reveal) {
+    Reveal.on('ready', function (e) { update(e.currentSlide); });
+    Reveal.on('slidechanged', function (e) { update(e.currentSlide); });
+    if (Reveal.isReady && Reveal.isReady()) update(Reveal.getCurrentSlide());
+  }
+})();
+</script>

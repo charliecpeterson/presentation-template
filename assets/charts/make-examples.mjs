@@ -2,7 +2,7 @@
 // Layouts come from d3 (math only, no DOM); the SVG is plain templating.
 // Regenerate:  npm install --no-save d3-hierarchy d3-sankey d3-delaunay d3-shape
 //              node make-examples.mjs
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { hierarchy, treemap, pack, partition } from "d3-hierarchy";
 import { sankey, sankeyLinkHorizontal } from "d3-sankey";
 import { Delaunay } from "d3-delaunay";
@@ -14,11 +14,18 @@ import { arc } from "d3-shape";
 const CAT = ["#0093A1", "#E0A32E", "#E35B6A"]; // chart-teal, amber, brand accent
 const SEQ = ["#d5e8e9", "#a5cdd0", "#6fa9ae", "#3d8a90", "#1C6D72"]; // light→dark teal
 const INK = "#2a2a2a", INK2 = "#666666", SURFACE = "#ffffff";
-const FONT = `font-family="Helvetica Neue, Helvetica, Arial, sans-serif"`;
+const FONT = `font-family="IBM Plex Sans, Helvetica Neue, Helvetica, Arial, sans-serif"`;
+// An SVG shown through <img> cannot use the page's web fonts, so each chart
+// carries its own copy of the deck font: a Latin subset (~10 KB per weight)
+// made from the vendored files. Without it the labels fall back to Helvetica.
+const face = (weight, file) =>
+  `@font-face{font-family:"IBM Plex Sans";font-weight:${weight};src:url(data:font/woff2;base64,${
+    readFileSync(new URL(`../fonts/${file}`, import.meta.url)).toString("base64")}) format("woff2")}`;
+const FONT_CSS = `<style>${face(400, "IBMPlexSans-Regular-subset.woff2")}${face(600, "IBMPlexSans-SemiBold-subset.woff2")}</style>`;
 
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const svgDoc = (w, h, body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${FONT}>\n${body}\n</svg>\n`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${FONT}>\n${FONT_CSS}\n${body}\n</svg>\n`;
 // Lightness tints of a hex color toward white (t=0 → color, t=1 → white)
 const tint = (hex, t) => {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
